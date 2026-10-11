@@ -4309,6 +4309,7 @@ export default class RFB extends EventTargetMixin {
         } else {
             Log.Warn("Unix relay subscription failed, " + payload);
         }
+        return true;
     }
 
     _handleUnixRelay() {
@@ -4324,6 +4325,8 @@ export default class RFB extends EventTargetMixin {
         const payload = this._sock.rQshiftBytes(len);
         const processRelay = this._unixRelays[name];
         processRelay && processRelay(payload);
+        // true: _handleMessage() goes on to the next message in the queue
+        return true;
     }
 
     _handleServerVideoEncoders() {

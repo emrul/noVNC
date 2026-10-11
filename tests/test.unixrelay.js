@@ -81,15 +81,12 @@ describe('Unix relay messages', function () {
         expect(bell).to.have.been.calledOnce;
     });
 
-    it('handles the message after a UDP upgrade answer', function () {
+    it('handles the message after a WebRTC signal', function () {
         const bell = sinon.spy();
-        rfb._udpPeer = { setRemoteDescription: () => new Promise(() => {}) };
+        rfb._webrtc = { _dispatchWebRTCSignal: () => {} };
         rfb.addEventListener('bell', bell);
-        const payload = JSON.stringify({ answer: { type: 'answer', sdp: '' }, candidate: {} });
-        const data = [181, (payload.length >> 8) & 0xff, payload.length & 0xff];
-        for (const c of payload) { data.push(c.charCodeAt(0)); }
-        data.push(2);
-        receive(data);
+        // msgTypeWebrtc: kind 0, screen 0, an empty payload, then a Bell
+        receive([196, 0, 0, 0, 0, 2]);
         expect(bell).to.have.been.calledOnce;
     });
 });
