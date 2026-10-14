@@ -42,8 +42,7 @@ export const encodings = {
     pseudoEncodingDirectMouse: -1884,
     pseudoEncodingTouch: -1883,
     pseudoEncodingImageChannelMarker: -1882,
-    // The viewer's device (one of the three) and its devicePixelRatio in
-    // hundredths, 1.00 to 4.99: pseudoEncodingDevicePixelRatio100 + dpr*100 - 100.
+    // Pixel ratio 1.00-4.99 is pseudoEncodingDevicePixelRatio100 + (dpr * 100 - 100)
     pseudoEncodingDeviceDesktop: -1881,
     pseudoEncodingDevicePhone: -1880,
     pseudoEncodingDeviceTablet: -1879,
