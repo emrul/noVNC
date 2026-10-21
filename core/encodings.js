@@ -48,6 +48,8 @@ export const encodings = {
     pseudoEncodingDeviceTablet: -1879,
     pseudoEncodingDevicePixelRatio100: -1878,
     pseudoEncodingDevicePixelRatio499: -1479,
+    pseudoEncodingThemeLight: -1478,
+    pseudoEncodingThemeDark: -1477,
 
     pseudoEncodingHardwareProfile0: -1170,
     pseudoEncodingHardwareProfile4: -1166,
