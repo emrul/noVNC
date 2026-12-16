@@ -53,6 +53,7 @@ import {encodings} from "../core/encodings.js";
 import { normalizeFrameRate } from "../core/util/frame-rate.js";
 import CodecDetector, {CODEC_VARIANT_NAMES, preferredCodecs} from "../core/codecs";
 import { perfLogger } from '../core/util/performance-logger.js';
+import WakeLock from '../core/util/wakelock.js';
 
 // Enable performance logging
 // perfLogger.enable(5000);
@@ -365,6 +366,8 @@ const UI = {
         UI.initSetting('touch_hold_select', deviceClass() !== 'desktop');
         UI.initSetting('enable_webrtc', false);
         UI.initSetting('enable_hidpi', deviceClass() !== 'desktop');
+        // Phones and tablets lock their screen mid-session; hold it awake while connected.
+        UI.initSetting('keep_screen_awake', deviceClass() !== 'desktop');
         UI.initSetting('fallback_image_mode', false);
 
         UI.initSetting(UI_SETTINGS.STREAM_MODE, encodings.pseudoEncodingStreamingModeJpegWebp);
@@ -2212,6 +2215,11 @@ const UI = {
         UI.showStats();
         UI.updateVisualState('connected');
 
+        if (UI.getSetting('keep_screen_awake')) {
+            UI.wakeLock ??= new WakeLock();
+            UI.wakeLock.enable();
+        }
+
         // Do this last because it can only be used on rendered elements
         UI.rfb.focus();
     },
@@ -2325,6 +2333,7 @@ const UI = {
         // the server, we need to do it here as well since
         // UI.disconnect() won't be used in those cases.
         UI.connected = false;
+        if (UI.wakeLock) UI.wakeLock.disable();
 
         UI.rfb = undefined;
         UI.monitors = [];
