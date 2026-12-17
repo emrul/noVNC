@@ -3965,7 +3965,13 @@ const UI = {
             }
 
             UI.updateMonitors(screenPlan)
-            UI._identify(UI.monitors)
+            // Number the displays only when there is more than one to tell
+            // apart. With a single display the "1" only covers the page for
+            // a few seconds (on a phone, its top-right corner); the Identify
+            // button in the displays panel still shows it on request.
+            if (UI.monitors.length > 1) {
+                UI._identify(UI.monitors)
+            }
         }
 
     },
